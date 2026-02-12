@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Андрей Архипов — Product Owner</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Work+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-bg: #FAFAF8;
+            --color-text: #1A1A1A;
+            --color-accent: #2C5F4D;
+            --color-secondary: #8B7355;
+            --color-border: #E5E5E0;
+            --font-display: 'Cormorant Garamond', serif;
+            --font-body: 'Work Sans', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            padding: 2rem 4rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: linear-gradient(to bottom, var(--color-bg) 0%, rgba(250, 250, 248, 0.95) 70%, transparent 100%);
+            backdrop-filter: blur(10px);
+            animation: slideDown 0.8s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .logo {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-weight: 300;
+            letter-spacing: 0.05em;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 3rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 0.9rem;
+            font-weight: 300;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            text-decoration: none;
+            color: var(--color-text);
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--color-accent);
+            transition: width 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .nav-links a:hover {
+            color: var(--color-accent);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 4rem;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            text-align: center;
+            animation: fadeInUp 1s ease-out 0.3s both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-family: var(--font-display);
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 300;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.02em;
+        }
+
+        .hero-subtitle {
+            font-size: 1.1rem;
+            font-weight: 300;
+            color: var(--color-secondary);
+            letter-spacing: 0.05em;
+            margin-bottom: 3rem;
+        }
+
+        .hero-description {
+            font-size: 1rem;
+            line-height: 1.8;
+            max-width: 600px;
+            margin: 0 auto 3rem;
+            opacity: 0.8;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 3rem;
+            background: var(--color-accent);
+            color: var(--color-bg);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 400;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            border: none;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.2);
+            transition: left 0.5s ease;
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(44, 95, 77, 0.3);
+        }
+
+        /* About Section */
+        .about {
+            padding: 8rem 4rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-family: var(--font-display);
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 300;
+            margin-bottom: 1rem;
+            letter-spacing: -0.02em;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .section-title.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-divider {
+            width: 60px;
+            height: 2px;
+            background: var(--color-accent);
+            margin-bottom: 3rem;
+            opacity: 0;
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .section-divider.visible {
+            opacity: 1;
+            transform: scaleX(1);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            margin-top: 4rem;
+        }
+
+        .about-text {
+            font-size: 1.1rem;
+            line-height: 1.9;
+            opacity: 0.85;
+        }
+
+        .about-text p {
+            margin-bottom: 1.5rem;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease;
+        }
+
+        .about-text p.visible {
+            opacity: 0.85;
+            transform: translateY(0);
+        }
+
+        .about-skills {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .skill-item {
+            opacity: 0;
+            transform: translateX(30px);
+            transition: all 0.6s ease;
+        }
+
+        .skill-item.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .skill-name {
+            font-family: var(--font-display);
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: var(--color-accent);
+        }
+
+        .skill-description {
+            font-size: 0.95rem;
+            opacity: 0.7;
+            line-height: 1.6;
+        }
+
+        /* Portfolio Section */
+        .portfolio {
+            padding: 8rem 4rem;
+            background: linear-gradient(to bottom, var(--color-bg) 0%, #F5F5F0 100%);
+        }
+
+        .portfolio-grid {
+            max-width: 1400px;
+            margin: 4rem auto 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+        }
+
+        .portfolio-item {
+            background: white;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            opacity: 0;
+            transform: translateY(40px);
+        }
+
+        .portfolio-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .portfolio-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+        }
+
+        .portfolio-image {
+            width: 100%;
+            height: 300px;
+            background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-secondary) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-display);
+            font-size: 3rem;
+            color: white;
+            opacity: 0.9;
+            transition: opacity 0.4s ease;
+        }
+
+        .portfolio-item:hover .portfolio-image {
+            opacity: 1;
+        }
+
+        .portfolio-info {
+            padding: 2rem;
+        }
+
+        .portfolio-title {
+            font-family: var(--font-display);
+            font-size: 1.8rem;
+            font-weight: 400;
+            margin-bottom: 0.8rem;
+        }
+
+        .portfolio-description {
+            font-size: 0.95rem;
+            line-height: 1.7;
+            opacity: 0.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .portfolio-tags {
+            display: flex;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            font-size: 0.75rem;
+            padding: 0.4rem 1rem;
+            background: var(--color-border);
+            color: var(--color-text);
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        .company-badge {
+            font-size: 0.85rem;
+            color: var(--color-accent);
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+
+        .project-period {
+            font-size: 0.8rem;
+            color: var(--color-secondary);
+            opacity: 0.6;
+            margin-bottom: 1rem;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 8rem 4rem;
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .contact-content {
+            margin-top: 4rem;
+        }
+
+        .contact-text {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            margin-bottom: 3rem;
+            opacity: 0.8;
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-top: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .contact-link {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            color: var(--color-accent);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            position: relative;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .contact-link.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .contact-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: var(--color-accent);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .contact-link:hover {
+            color: var(--color-secondary);
+        }
+
+        .contact-link:hover::after {
+            transform: scaleX(1);
+        }
+
+        .contact-email {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background: var(--color-border);
+            border-radius: 0;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease;
+        }
+
+        .contact-email.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .contact-email a {
+            font-family: var(--font-display);
+            font-size: 1.8rem;
+            color: var(--color-text);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .contact-email a:hover {
+            color: var(--color-accent);
+        }
+
+        .contact-phone {
+            margin-top: 1rem;
+            font-size: 1.1rem;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease;
+        }
+
+        .contact-phone.visible {
+            opacity: 0.7;
+            transform: translateY(0);
+        }
+
+        .contact-phone a {
+            color: var(--color-text);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .contact-phone a:hover {
+            color: var(--color-accent);
+        }
+
+        /* Footer */
+        footer {
+            padding: 3rem 4rem;
+            text-align: center;
+            border-top: 1px solid var(--color-border);
+            font-size: 0.9rem;
+            opacity: 0.6;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav {
+                padding: 1.5rem 2rem;
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+
+            .nav-links {
+                gap: 1.5rem;
+            }
+
+            .hero {
+                padding: 0 2rem;
+            }
+
+            .about, .portfolio, .contact {
+                padding: 4rem 2rem;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-links {
+                flex-direction: column;
+                gap: 2rem;
+            }
+        }
+
+        /* Scroll reveal animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">АА</div>
+        <ul class="nav-links">
+            <li><a href="#about">О себе</a></li>
+            <li><a href="#portfolio">Портфолио</a></li>
+            <li><a href="#contact">Контакты</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Андрей Архипов</h1>
+            <p class="hero-subtitle">Product Owner</p>
+            <p class="hero-description">
+                Строю и масштабирую B2B и B2B2C сервисы, которые становятся новыми каналами роста выручки и снижают операционные издержки. 8 лет в финтехе, медтехе и ритейле.
+            </p>
+            <a href="#portfolio" class="cta-button">Смотреть проекты</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <h2 class="section-title">О себе</h2>
+        <div class="section-divider"></div>
+        
+        <div class="about-content">
+            <div class="about-text">
+                <p>
+                    Product Owner с 8-летним опытом создания цифровых продуктов в финтехе, медтехе и ритейле. Специализируюсь на B2B и B2B2C сервисах, которые генерируют новые каналы выручки.
+                </p>
+                <p>
+                    За годы работы запустил продукты, которые обслуживают тысячи партнеров и миллионы пользователей. Мой подход — фокус на бизнес-метриках и быстрая валидация гипотез через MVP.
+                </p>
+                <p>
+                    Работал в компаниях-лидерах индустрии: Сбер, Магнит, Сберздоровье, Рокетбанк. Запускал продукты с нуля, масштабировал существующие сервисы и оптимизировал пользовательский опыт.
+                </p>
+            </div>
+            
+            <div class="about-skills">
+                <div class="skill-item">
+                    <div class="skill-name">Развитие продуктов</div>
+                    <div class="skill-description">
+                        Запуск MVP, масштабирование, оптимизация метрик. Работа с B2B и B2B2C моделями
+                    </div>
+                </div>
+                
+                <div class="skill-item">
+                    <div class="skill-name">Управление командой</div>
+                    <div class="skill-description">
+                        Кросс-функциональные команды, agile, построение процессов разработки
+                    </div>
+                </div>
+                
+                <div class="skill-item">
+                    <div class="skill-name">Аналитика и метрики</div>
+                    <div class="skill-description">
+                        Unit-экономика, когортный анализ, A/B тестирование, оптимизация конверсий
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="portfolio">
+        <h2 class="section-title">Ключевые проекты</h2>
+        <div class="section-divider"></div>
+        
+        <div class="portfolio-grid">
+            <div class="portfolio-item">
+                <div class="portfolio-image">Сбер</div>
+                <div class="portfolio-info">
+                    <div class="company-badge">Сбер ID</div>
+                    <div class="project-period">Апрель 2024 — настоящее время</div>
+                    <h3 class="portfolio-title">Личный кабинет партнера</h3>
+                    <p class="portfolio-description">
+                        Запустил портал саморегистрации партнеров: сократил среднее время подключения с 2х дней до 1 часа и увеличил приток партнеров на 147%. Повысил конверсию в регистрацию в 5 раз через оптимизацию UX.
+                    </p>
+                    <div class="portfolio-tags">
+                        <span class="tag">B2B</span>
+                        <span class="tag">Конверсия +500%</span>
+                        <span class="tag">Партнеры +147%</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="portfolio-item">
+                <div class="portfolio-image">Магнит</div>
+                <div class="portfolio-info">
+                    <div class="company-badge">Магнит</div>
+                    <div class="project-period">Март 2023 — Апрель 2024</div>
+                    <h3 class="portfolio-title">Агрегатор фермерской продукции</h3>
+                    <p class="portfolio-description">
+                        Запустил агрегатор фермерской продукции в Тульской области, позволивший фермерам выйти в федеральную розничную сеть. Создал цифровые решения (сайт и чат-бот), повысившие лидогенерацию на 30%.
+                    </p>
+                    <div class="portfolio-tags">
+                        <span class="tag">B2B2C</span>
+                        <span class="tag">MVP</span>
+                        <span class="tag">Лиды +30%</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="portfolio-item">
+                <div class="portfolio-image">СЗ</div>
+                <div class="portfolio-info">
+                    <div class="company-badge">Сберздоровье</div>
+                    <div class="project-period">Декабрь 2020 — Март 2022</div>
+                    <h3 class="portfolio-title">Лидогенерация для клиник</h3>
+                    <p class="portfolio-description">
+                        Подключил 1500+ клиник, расширил географию с 14 до 85 городов, увеличив аудиторию на 40%. Уменьшил отток клиник на 25% и сократил стоимость привлечения пользователя более чем в 10 раз.
+                    </p>
+                    <div class="portfolio-tags">
+                        <span class="tag">B2B</span>
+                        <span class="tag">CAC -90%</span>
+                        <span class="tag">1500+ клиник</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="portfolio-item">
+                <div class="portfolio-image">СЗ</div>
+                <div class="portfolio-info">
+                    <div class="company-badge">Сберздоровье</div>
+                    <div class="project-period">Декабрь 2017 — Март 2021</div>
+                    <h3 class="portfolio-title">Онлайн-запись в клиники</h3>
+                    <p class="portfolio-description">
+                        Подключил 1000+ клиник через интеграции с медицинскими информационными системами. Увеличил долю онлайн-записи с 0 до 70% за 2018 год. Сократил сроки внедрения с 2х недель до 3х дней.
+                    </p>
+                    <div class="portfolio-tags">
+                        <span class="tag">Платформа</span>
+                        <span class="tag">Интеграции</span>
+                        <span class="tag">1000+ клиник</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="portfolio-item">
+                <div class="portfolio-image">РБ</div>
+                <div class="portfolio-info">
+                    <div class="company-badge">Рокетбанк</div>
+                    <div class="project-period">Декабрь 2016 — Декабрь 2017</div>
+                    <h3 class="portfolio-title">Масштабирование операций</h3>
+                    <p class="portfolio-description">
+                        Организовал персбюро, увеличив выпуск карт со 100 до 2000 в день. Внедрил систему распознавания документов, что позволило обработать 3х кратный рост заявок без расширения штата.
+                    </p>
+                    <div class="portfolio-tags">
+                        <span class="tag">Финтех</span>
+                        <span class="tag">Автоматизация</span>
+                        <span class="tag">Рост x20</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <h2 class="section-title">Свяжитесь со мной</h2>
+        <div class="section-divider"></div>
+        
+        <div class="contact-content">
+            <p class="contact-text">
+                Открыт для новых проектов и обсуждения возможностей сотрудничества. 
+                Давайте создадим продукт, который масштабирует бизнес.
+            </p>
+            
+            
+            <div class="contact-email">
+                <a href="mailto:arhipblch@mail.ru">arhipblch@mail.ru</a>
+            </div>
+
+            <div class="contact-phone">
+                <a href="tel:+79267183486">+7 926 718-34-86</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Андрей Архипов. Все права защищены.</p>
+    </footer>
+
+    <script>
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Scroll reveal animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all elements with animations
+        document.querySelectorAll('.section-title, .section-divider, .about-text p, .skill-item, .portfolio-item, .contact-link, .contact-email, .contact-phone').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Add staggered animation delays
+        document.querySelectorAll('.about-text p').forEach((p, index) => {
+            p.style.transitionDelay = `${index * 0.2}s`;
+        });
+
+        document.querySelectorAll('.skill-item').forEach((item, index) => {
+            item.style.transitionDelay = `${index * 0.15}s`;
+        });
+
+        document.querySelectorAll('.portfolio-item').forEach((item, index) => {
+            item.style.transitionDelay = `${index * 0.2}s`;
+        });
+
+        document.querySelectorAll('.contact-link').forEach((link, index) => {
+            link.style.transitionDelay = `${index * 0.1}s`;
+        });
+    </script>
+</body>
+</html>
